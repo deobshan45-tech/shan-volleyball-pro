@@ -1,0 +1,12 @@
+
+{
+  "name": "SHAN VOLLEYBALL PRO",
+  "short_name": "SHAN VB PRO",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1320",
+  "theme_color": "#101522",
+  "description": "SHAN Volleyball Coaching and Performance App",
+  "icons": []
+}
