@@ -1,0 +1,21 @@
+
+{
+  "id": "/shan-volleyball-pro/",
+  "name": "SHAN VOLLEYBALL PRO",
+  "short_name": "SHAN PRO",
+  "start_url": "/shan-volleyball-pro/",
+  "scope": "/shan-volleyball-pro/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090d17",
+  "theme_color": "#090d17",
+  "description": "SHAN Volleyball Coaching and Performance App",
+  "icons": [
+    {
+      "src": "8AD3A48D-13CF-4FB1-B2CD-C55987BE093A.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
