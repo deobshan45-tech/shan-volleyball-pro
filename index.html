@@ -827,6 +827,81 @@ function clearData(){
 
 renderAll();$("trDate").value=today();$("mDate").value=today();$("matchFormat").value=data.settings.defaultFormat||"3";
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+
+async function uploadShanBackupToCloud() {
+  try {
+    const email = prompt("Enter your Head Coach email:");
+    if (!email) return;
+
+    const password = prompt("Enter your Head Coach password:");
+    if (!password) return;
+
+    const { data: login, error: loginError } =
+      await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (loginError) throw loginError;
+
+    const user = login.user;
+
+    const { data: team, error: teamError } =
+      await supabaseClient
+        .from("teams")
+        .select("id,name")
+        .eq("name", "SHAN TEAM")
+        .single();
+
+    if (teamError) throw teamError;
+
+    const { data: cloud, error: cloudError } =
+      await supabaseClient
+        .from("team_data")
+        .select("data,revision")
+        .eq("team_id", team.id)
+        .maybeSingle();
+
+    if (cloudError) throw cloudError;
+
+    const existing = cloud?.data || {};
+
+    const cloudHasRecords =
+      ["players","evaluations","matches","training",
+       "events","activity","coaches"]
+      .some(k => Array.isArray(existing[k]) && existing[k].length > 0) ||
+      (existing.stats && Object.keys(existing.stats).length > 0);
+
+    if (cloudHasRecords) {
+      alert("Cloud already contains records. Upload stopped to protect them.");
+      return;
+    }
+
+    const payload = {
+      ...data,
+      exportedAt: new Date().toISOString(),
+      appVersion: "3.2"
+    };
+
+    const { error: saveError } = await supabaseClient
+      .from("team_data")
+      .update({
+        data: payload,
+        revision: (cloud?.revision || 1) + 1,
+        updated_by: user.id,
+        updated_at: new Date().toISOString()
+      })
+      .eq("team_id", team.id);
+
+    if (saveError) throw saveError;
+
+    alert("SHAN TEAM backup uploaded successfully!");
+
+  } catch (error) {
+    alert("Cloud transfer failed: " + error.message);
+  }
+}
+
 </script>
 </body>
 </html>
