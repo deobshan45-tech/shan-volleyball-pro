@@ -4,7 +4,9 @@ const CACHE_NAME = "shan-volleyball-pro-v2";
 const FILES = [
   "./",
   "./index.html",
-  "./manifest.webmanifest"
+  "./manifest.webmanifest",
+  "./8AD3A48D-13CF-4FB1-B2CD-C55987BE093A.png"
+];
 ];
 
 self.addEventListener("install", event => {
