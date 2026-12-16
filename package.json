@@ -1,0 +1,17 @@
+
+{
+  "name": "shan-volleyball-pro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SHAN Volleyball Coaching and Performance App",
+  "scripts": {
+    "build": "echo Preparing SHAN Volleyball Pro for Android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/android": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  }
+}
