@@ -403,7 +403,7 @@ function deletePlayer(id){
 }
 function renderPlayers(){
  const q=($("playerSearch")?.value||"").toLowerCase();
-What about Kizat=data.players.filter(p=>(p.name+" "+p.number+" "+p.position).toLowerCase().includes(q));
+const list=data.players.filter(p=>(p.name+" "+p.number+" "+p.position).toLowerCase().includes(q));
  $("playerList").innerHTML=list.length?list.map(p=>`<div class="item">
  ${p.photo?`<img class="avatar" src="${p.photo}" alt="Player photo">`:""}
  <strong>#${esc(p.number||"—")} ${esc(p.name)}</strong><div class="muted">${esc(p.team)} • ${esc(p.position)}</div>
