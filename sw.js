@@ -7,8 +7,6 @@ const FILES = [
   "./manifest.webmanifest",
   "./8AD3A48D-13CF-4FB1-B2CD-C55987BE093A.png"
 ];
-];
-
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => cache.addAll(FILES))
