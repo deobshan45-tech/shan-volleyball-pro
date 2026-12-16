@@ -596,16 +596,112 @@ function printReport(){
  const w=window.open("","_blank");if(!w){alert("Allow pop-ups in Safari to print or save your report.");return}
  w.document.write(`<!DOCTYPE html><html><head><title>SHAN Volleyball Report</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:Arial,sans-serif;padding:24px;color:#172033;line-height:1.5}h1{font-size:25px}h3{color:#805d16;border-bottom:2px solid #d7a937;padding-bottom:5px;margin-top:24px}table{border-collapse:collapse;width:100%;font-size:12px;margin:10px 0}td,th{border:1px solid #cbd0d8;padding:7px;text-align:left}th{background:#edf0f5}p{font-size:13px}img{max-width:110px}@media print{body{padding:8px}tr{page-break-inside:avoid}}</style></head><body>${currentReport}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();
 }
-async function shareReport(){
- if(!currentReport){alert("Generate a report first.");return}
+
+async function createReportPDF(){
+ if(!currentReport){
+  alert("Generate a player or team report first.");
+  return null;
+ }
+
+ if(typeof html2pdf==="undefined"){
+  alert("PDF generator could not load. Check your internet connection and try again.");
+  return null;
+ }
+
+ const wrapper=document.createElement("div");
+ wrapper.innerHTML=currentReport;
+
+ const style=document.createElement("style");
+ style.textContent=`
+  body{font-family:Arial,sans-serif;color:#172033}
+  h1,h2{color:#17243b}
+  h3{color:#805d16;border-bottom:2px solid #d7a937;padding-bottom:5px;margin-top:22px}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:10px}
+  th,td{border:1px solid #cbd0d8;padding:6px;text-align:left}
+  th{background:#edf0f5}
+  p{line-height:1.5;font-size:12px}
+  img{max-width:100px}
+ `;
+
+ wrapper.prepend(style);
+ wrapper.style.cssText="background:white;color:#172033;padding:20px;width:100%;font-family:Arial,sans-serif;";
+
+ const options={
+  margin:8,
+  filename:"SHAN-Volleyball-Report-"+today()+".pdf",
+  image:{type:"jpeg",quality:0.98},
+  html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",scrollY:0},
+  jsPDF:{unit:"mm",format:"a4",orientation:"landscape"},
+  pagebreak:{mode:["css","legacy"]}
+ };
+
  try{
-  const blob=new Blob([`<!DOCTYPE html><html><body>${currentReport}</body></html>`],{type:"text/html"});
-  const file=new File([blob],"SHAN-Volleyball-Report.html",{type:"text/html"});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"SHAN Volleyball Report",text:"Team coaching report"});return}
-  printReport();
- }catch(e){if(e.name!=="AbortError")printReport()}
+  const blob=await html2pdf().set(options).from(wrapper).outputPdf("blob");
+  return new File(
+   [blob],
+   "SHAN-Volleyball-Report-"+today()+".pdf",
+   {type:"application/pdf"}
+  );
+ }catch(error){
+  console.error(error);
+  alert("Could not create the PDF. Please try again.");
+  return null;
+ }
 }
-function exportData(){
+
+async function shareReport(){
+ const file=await createReportPDF();
+ if(!file)return;
+
+ try{
+  if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+   await navigator.share({
+    files:[file],
+    title:"SHAN Volleyball Report"
+   });
+  }else{
+   downloadReportPDF(file);
+  }
+ }catch(error){
+  if(error.name!=="AbortError"){
+   alert("Sharing was unavailable. The PDF will be downloaded instead.");
+   downloadReportPDF(file);
+  }
+ }
+}
+
+async function saveReportPDF(){
+ const file=await createReportPDF();
+ if(!file)return;
+
+ try{
+  if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+   await navigator.share({
+    files:[file],
+    title:"Save SHAN Volleyball Report"
+   });
+  }else{
+   downloadReportPDF(file);
+  }
+ }catch(error){
+  if(error.name!=="AbortError"){
+   downloadReportPDF(file);
+  }
+ }
+}
+
+function downloadReportPDF(file){
+ const url=URL.createObjectURL(file);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=file.name;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+
  try{
   const payload={...data,exportedAt:new Date().toISOString(),appVersion:"3.2"};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
