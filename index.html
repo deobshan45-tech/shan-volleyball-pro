@@ -903,6 +903,92 @@ async function uploadShanBackupToCloud() {
   }
 }
 
+async function restoreShanCloud() {
+  try {
+    const email = prompt("Enter your Head Coach email:");
+    if (!email) return;
+
+    const password = prompt("Enter your Head Coach password:");
+    if (!password) return;
+
+    const { data: login, error: loginError } =
+      await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (loginError) throw loginError;
+
+    const { data: team, error: teamError } =
+      await supabaseClient
+        .from("teams")
+        .select("id,name")
+        .eq("name", "SHAN TEAM")
+        .single();
+
+    if (teamError) throw teamError;
+
+    const { data: cloud, error: cloudError } =
+      await supabaseClient
+        .from("team_data")
+        .select("data,revision,updated_at")
+        .eq("team_id", team.id)
+        .single();
+
+    if (cloudError) throw cloudError;
+
+    const restored = cloud.data;
+
+    if (!restored || !Array.isArray(restored.players)) {
+      throw new Error("Cloud backup is invalid or incomplete.");
+    }
+
+    if (!confirm(
+      "Restore SHAN TEAM cloud records? This will replace records in this browser. Export your current records first."
+    )) return;
+
+    const base = emptyData();
+    const nextData = { ...base, ...restored };
+
+    [
+      "players","coaches","evaluations","matches",
+      "training","events","activity"
+    ].forEach(k => {
+      if (!Array.isArray(nextData[k])) nextData[k] = [];
+    });
+
+    nextData.players = nextData.players.map(p => ({
+      height:"", weight:"", dob:"", experience:"",
+      strengths:"", weaknesses:"", targets:"",
+      notes:"", photo:"", ...p
+    }));
+
+    nextData.training = nextData.training.map(t => ({
+      ...t,
+      attendance: Array.isArray(t.attendance) ? t.attendance : [],
+      assessments: Array.isArray(t.assessments) ? t.assessments : []
+    }));
+
+    nextData.matches = nextData.matches.map(m => ({
+      ...m,
+      playerAssessments: Array.isArray(m.playerAssessments)
+        ? m.playerAssessments : []
+    }));
+
+    nextData.stats = nextData.stats || {};
+    nextData.rotation = { ...base.rotation, ...(nextData.rotation || {}) };
+    nextData.settings = { ...base.settings, ...(nextData.settings || {}) };
+
+    localStorage.setItem(KEY, JSON.stringify(nextData));
+    data = nextData;
+    renderAll();
+
+    alert("SHAN TEAM cloud records restored successfully!");
+  } catch (error) {
+    alert("Cloud restore failed: " + error.message);
+  }
+}
+
 </script>
 </body>
 </html>
