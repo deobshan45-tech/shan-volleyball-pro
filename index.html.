@@ -1,0 +1,716 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101522">
+<link rel="manifest" href="manifest.webmanifest">
+<title>SHAN VOLLEYBALL PRO</title>
+
+<style>
+:root {
+  --bg:#090d17;--panel:#121c2e;--panel2:#1b2940;
+  --gold:#e7b84b;--white:#f5f6fa;--muted:#aab5c8;
+  --line:#30405b;--red:#e86b70;--green:#55c994;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);
+font-family:Arial,sans-serif;padding-bottom:85px}
+header{background:#101522;border-bottom:2px solid var(--gold);
+padding:18px;position:sticky;top:0;z-index:5}
+header h1{margin:0;color:var(--gold);font-size:19px;letter-spacing:1px}
+header small{color:var(--muted)}
+main{max-width:850px;margin:auto;padding:15px}
+.page{display:none}
+.page.active{display:block}
+h2{font-size:24px;margin:10px 0 18px}
+h3{margin-top:0}
+.card{background:var(--panel);border:1px solid var(--line);
+border-radius:14px;padding:15px;margin-bottom:13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{color:var(--gold);font-size:28px;font-weight:bold}
+.muted{color:var(--muted);font-size:13px}
+button{background:var(--panel2);border:1px solid var(--line);
+color:white;padding:11px 13px;border-radius:9px;font-weight:bold;
+cursor:pointer;margin:3px}
+button.gold{background:var(--gold);color:#15120a;border-color:var(--gold)}
+button.red{color:#ff9999}
+input,select,textarea{width:100%;background:#080f1c;
+border:1px solid var(--line);border-radius:8px;color:white;
+padding:11px;margin:5px 0 12px;font-size:14px}
+label{font-size:12px;color:var(--muted)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.full{grid-column:1/-1}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;
+overflow-x:auto;background:#101522;border-top:1px solid var(--gold);
+padding:7px 3px;z-index:10}
+nav button{flex:1;min-width:65px;background:transparent;border:0;
+color:var(--muted);font-size:11px;padding:7px 3px}
+nav button.active{color:var(--gold)}
+nav span{display:block;font-size:19px;margin-bottom:3px}
+.row{display:flex;align-items:center;justify-content:space-between;
+gap:8px;flex-wrap:wrap}
+.scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.team{text-align:center;background:var(--panel);border:1px solid var(--gold);
+border-radius:13px;padding:12px 5px}
+.team h3{color:var(--gold);font-size:14px}
+.score{font-size:58px;font-weight:bold;margin:12px 0}
+.scorebtn{font-size:23px;min-width:43px}
+.entry{border-bottom:1px solid var(--line);padding:12px 0}
+.badge{color:var(--gold);font-size:11px}
+.welcome{
+ background:linear-gradient(135deg,#17243a,#0b1220);
+ border:1px solid var(--gold);border-radius:17px;
+ padding:23px 18px;margin-bottom:15px;
+}
+.welcome small{color:var(--gold);letter-spacing:2px;font-weight:bold}
+.welcome h2{font-size:29px;color:white;margin:13px 0 8px}
+.welcome p{color:var(--muted);font-size:13px;line-height:1.6}
+.welcome .tagline{color:var(--gold);font-weight:bold}
+.chart-row{margin:14px 0}
+.chart-label{display:flex;justify-content:space-between;
+font-size:12px;margin-bottom:6px;gap:10px}
+.track{height:12px;background:#26344a;border-radius:20px;overflow:hidden}
+.bar{height:100%;background:var(--gold);border-radius:20px;
+min-width:0;transition:width .3s}
+.bar.green{background:var(--green)}
+.bar.red{background:var(--red)}
+.chart-legend{display:flex;gap:12px;flex-wrap:wrap;
+font-size:11px;color:var(--muted);margin-top:10px}
+.chart-legend span{display:flex;align-items:center;gap:5px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;
+background:var(--gold)}
+.empty{color:var(--muted);font-size:13px;padding:12px 0}
+@media(min-width:600px){
+ .grid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <h1>🏐 SHAN VOLLEYBALL PRO</h1>
+ <small>COACHING • PERFORMANCE • TEAMWORK</small>
+</header>
+
+<main>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page active">
+ <div class="welcome">
+  <small>SHAN VOLLEYBALL PRO</small>
+  <h2 id="welcomeName">WELCOME, COACH SHAN!</h2>
+  <p>Your team. Your strategy. Your performance.</p>
+  <p class="tagline">READY TO COACH? LET'S GET STARTED.</p>
+ </div>
+
+ <h2>Coach Dashboard</h2>
+ <div class="grid">
+  <div class="card"><div class="stat" id="totalPlayers">0</div><div class="muted">Players</div></div>
+  <div class="card"><div class="stat" id="totalMatches">0</div><div class="muted">Matches</div></div>
+  <div class="card"><div class="stat" id="totalTraining">0</div><div class="muted">Training sessions</div></div>
+  <div class="card"><div class="stat" id="totalWins">0</div><div class="muted">Wins</div></div>
+ </div>
+
+ <div class="card">
+  <h3>Quick actions</h3>
+  <button class="gold" onclick="showPage('scoreboard')">Live scoreboard</button>
+  <button onclick="showPage('players')">Add player</button>
+  <button onclick="showPage('analysis')">Player analysis</button>
+  <button onclick="showPage('training')">Training planner</button>
+ </div>
+
+ <div class="card">
+  <h3>Team performance</h3>
+  <div class="grid">
+   <div><div class="stat" id="winPercentage">0%</div><div class="muted">Win percentage</div></div>
+   <div><div class="stat" id="totalLosses">0</div><div class="muted">Losses</div></div>
+  </div>
+  <div id="dashboardChart"></div>
+ </div>
+
+ <div class="card">
+  <h3>Latest coaching activity</h3>
+  <div id="recentActivity" class="muted">Your recent activity will appear here.</div>
+ </div>
+</section>
+
+<!-- SCOREBOARD -->
+<section id="scoreboard" class="page">
+ <h2>Live Scoreboard</h2>
+ <div class="card">
+  <label>Match format</label>
+  <select id="matchFormat">
+   <option value="3">Best of 3</option>
+   <option value="5" selected>Best of 5</option>
+  </select>
+  <div class="formgrid">
+   <div><label>Home team</label><input id="homeName" value="HOME TEAM"></div>
+   <div><label>Away team</label><input id="awayName" value="AWAY TEAM"></div>
+  </div>
+ </div>
+
+ <div class="scoreboard">
+  <div class="team">
+   <h3 id="homeTitle">HOME TEAM</h3>
+   <div class="badge" id="homeServe">● SERVING</div>
+   <div class="score" id="homeScore">0</div>
+   <button class="scorebtn" onclick="score('home',-1)">−</button>
+   <button class="scorebtn gold" onclick="score('home',1)">+</button>
+  </div>
+  <div class="team">
+   <h3 id="awayTitle">AWAY TEAM</h3>
+   <div class="badge" id="awayServe"></div>
+   <div class="score" id="awayScore">0</div>
+   <button class="scorebtn" onclick="score('away',-1)">−</button>
+   <button class="scorebtn gold" onclick="score('away',1)">+</button>
+  </div>
+ </div>
+
+ <div class="card" style="margin-top:12px">
+  <div class="row"><b>Set <span id="setNumber">1</span></b>
+  <span id="setScore" class="badge">Home 0 - 0 Away</span></div>
+  <p id="setHistory" class="muted">No completed sets.</p>
+  <button onclick="changeServe()">Change serve</button>
+  <button onclick="swapSides()">Swap sides</button>
+  <button class="gold" onclick="finishSet()">Finish set</button>
+  <button class="red" onclick="resetMatch()">Reset match</button>
+  <p id="matchStatus" class="badge"></p>
+ </div>
+
+ <div class="grid">
+  <div class="card">
+   <h3>Timeouts</h3>
+   <p>Home: <b id="homeTO">0</b>/2</p>
+   <button onclick="timeout('home')">Home timeout</button>
+   <p>Away: <b id="awayTO">0</b>/2</p>
+   <button onclick="timeout('away')">Away timeout</button>
+  </div>
+  <div class="card">
+   <h3>Substitutions</h3>
+   <p>Home: <b id="homeSubs">0</b>/6</p>
+   <button onclick="substitution('home')">Home +</button>
+   <p>Away: <b id="awaySubs">0</b>/6</p>
+   <button onclick="substitution('away')">Away +</button>
+  </div>
+ </div>
+</section>
+
+<!-- PLAYERS -->
+<section id="players" class="page">
+ <h2>Player Management</h2>
+ <div class="card">
+  <h3>Register player</h3>
+  <label>Player name</label><input id="playerName" placeholder="Full name">
+  <div class="formgrid">
+   <div><label>Jersey number</label><input id="jersey" type="number" placeholder="Number"></div>
+   <div><label>Team</label><select id="playerTeam"><option>Home</option><option>Away</option></select></div>
+  </div>
+  <label>Playing position</label>
+  <select id="position">
+   <option>Setter</option><option>Outside Hitter</option><option>Opposite</option>
+   <option>Middle Blocker</option><option>Libero</option><option>Defensive Specialist</option>
+  </select>
+  <label>Player notes</label><textarea id="playerNotes"></textarea>
+  <button class="gold" onclick="addPlayer()">Save player</button>
+ </div>
+ <div class="card"><h3>Registered players</h3><div id="playerList" class="muted">No players yet.</div></div>
+</section>
+
+<!-- PERFORMANCE -->
+<section id="performance" class="page">
+ <h2>Performance Statistics</h2>
+ <div class="card">
+  <h3>Record statistics</h3>
+  <label>Select player</label><select id="statPlayer"></select>
+  <label>Statistic</label>
+  <select id="statType">
+   <option>Kills</option><option>Aces</option><option>Blocks</option>
+   <option>Digs</option><option>Assists</option><option>Errors</option>
+   <option>Successful receptions</option>
+  </select>
+  <label>Quantity</label><input id="statAmount" type="number" min="1" value="1">
+  <button class="gold" onclick="recordStat()">Record statistic</button>
+ </div>
+ <div class="card"><h3>Player statistics</h3><div id="statisticsList" class="muted">No statistics recorded.</div></div>
+</section>
+
+<!-- NEW ANALYSIS -->
+<section id="analysis" class="page">
+ <h2>Player Analysis Centre</h2>
+ <div class="card">
+  <h3>Individual player report</h3>
+  <label>Select player</label>
+  <select id="analysisPlayer" onchange="renderAnalysis()"></select>
+  <div id="individualAnalysis"><div class="empty">Register players and record statistics to see analysis.</div></div>
+ </div>
+
+ <div class="card">
+  <h3>Team statistics comparison</h3>
+  <p class="muted">Combined recorded statistics for all registered players.</p>
+  <div id="teamAnalysis"></div>
+ </div>
+
+ <div class="card">
+  <h3>Player comparison</h3>
+  <label>Choose statistic</label>
+  <select id="compareStat" onchange="renderAnalysis()">
+   <option>Kills</option><option>Aces</option><option>Blocks</option>
+   <option>Digs</option><option>Assists</option><option>Errors</option>
+   <option>Successful receptions</option>
+  </select>
+  <div id="comparisonChart"></div>
+ </div>
+
+ <div class="card">
+  <h3>Coaching insight</h3>
+  <p class="muted">Use the statistics as one part of your assessment. Also consider consistency, decision-making, positioning, communication and teamwork.</p>
+  <div id="coachingInsight"></div>
+ </div>
+</section>
+
+<!-- EVALUATIONS -->
+<section id="evaluations" class="page">
+ <h2>Player Evaluations</h2>
+ <div class="card">
+  <h3>Coach assessment</h3>
+  <label>Player</label><select id="evaluationPlayer"></select>
+  <div class="formgrid">
+   <div><label>Technical skills / 5</label><select id="technical"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
+   <div><label>Teamwork / 5</label><select id="teamwork"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
+   <div><label>Fitness / 5</label><select id="fitness"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
+   <div><label>Attitude / 5</label><select id="attitude"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
+  </div>
+  <label>Coach's comments</label><textarea id="evaluationComments"></textarea>
+  <button class="gold" onclick="addEvaluation()">Save evaluation</button>
+ </div>
+ <div class="card"><h3>Evaluation history</h3><div id="evaluationList" class="muted">No evaluations yet.</div></div>
+</section>
+
+<!-- MATCHES -->
+<section id="matches" class="page">
+ <h2>Match Analysis</h2>
+ <div class="card">
+  <h3>Record match</h3>
+  <label>Date</label><input id="matchDate" type="date">
+  <label>Opponent</label><input id="opponent" placeholder="Opponent name">
+  <label>Our team</label><input id="ourTeam" value="SHAN TEAM">
+  <div class="formgrid">
+   <div><label>Our sets</label><input id="ourSets" type="number" min="0" value="0"></div>
+   <div><label>Opponent sets</label><input id="theirSets" type="number" min="0" value="0"></div>
+  </div>
+  <label>Competition / venue</label><input id="venue">
+  <label>Match observations</label><textarea id="matchNotes" placeholder="Strengths, weaknesses and lessons..."></textarea>
+  <button class="gold" onclick="saveMatch()">Save match</button>
+ </div>
+ <div class="card"><h3>Match history</h3><div id="matchList" class="muted">No matches recorded.</div></div>
+</section>
+
+<!-- TRAINING -->
+<section id="training" class="page">
+ <h2>Training Centre</h2>
+ <div class="card">
+  <h3>Plan training session</h3>
+  <label>Date</label><input id="trainingDate" type="date">
+  <label>Training focus</label><input id="trainingFocus" placeholder="e.g. Serve reception">
+  <label>Duration in minutes</label><input id="trainingDuration" type="number" value="90">
+  <label>Drills and coaching notes</label><textarea id="trainingNotes" placeholder="Warm-up, drills, objectives..."></textarea>
+  <button class="gold" onclick="saveTraining()">Save session</button>
+ </div>
+ <div class="card"><h3>Training history</h3><div id="trainingList" class="muted">No sessions yet.</div></div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="page">
+ <h2>Settings & Backup</h2>
+ <div class="card">
+  <h3>Coach profile</h3>
+  <label>Coach display name</label>
+  <input id="coachNameInput" value="Shan">
+  <button class="gold" onclick="saveCoachName()">Save coach name</button>
+ </div>
+ <div class="card">
+  <h3>Export your data</h3>
+  <p class="muted">Download a backup of your players, statistics, evaluations, matches and training records.</p>
+  <button class="gold" onclick="exportData()">Export backup</button>
+ </div>
+ <div class="card">
+  <h3>Restore backup</h3>
+  <input type="file" id="backupFile" accept=".json,application/json">
+  <button onclick="restoreData()">Restore data</button>
+ </div>
+ <div class="card">
+  <h3>About this version</h3>
+  <p class="muted">SHAN VOLLEYBALL PRO version 2.0. Records are stored in this browser on this device. Export backups regularly. Online coach accounts, cloud synchronisation and automated video analysis are future upgrades.</p>
+  <button class="red" onclick="clearData()">Clear all app data</button>
+ </div>
+</section>
+
+</main>
+
+<nav>
+ <button class="active" data-page="dashboard" onclick="showPage('dashboard')"><span>⌂</span>Home</button>
+ <button data-page="scoreboard" onclick="showPage('scoreboard')"><span>🏐</span>Score</button>
+ <button data-page="players" onclick="showPage('players')"><span>👥</span>Players</button>
+ <button data-page="performance" onclick="showPage('performance')"><span>▥</span>Stats</button>
+ <button data-page="analysis" onclick="showPage('analysis')"><span>📊</span>Analysis</button>
+ <button data-page="evaluations" onclick="showPage('evaluations')"><span>★</span>Review</button>
+ <button data-page="matches" onclick="showPage('matches')"><span>🏆</span>Matches</button>
+ <button data-page="training" onclick="showPage('training')"><span>⚡</span>Training</button>
+ <button data-page="settings" onclick="showPage('settings')"><span>⚙</span>More</button>
+</nav>
+
+<script>
+const $ = id => document.getElementById(id);
+const KEY = "shan-volleyball-pro-data";
+const TYPES = ["Kills","Aces","Blocks","Digs","Assists","Errors","Successful receptions"];
+
+function emptyData(){
+ return {coachName:"Shan",players:[],stats:{},evaluations:[],matches:[],training:[]};
+}
+function loadData(){
+ try{return {...emptyData(),...JSON.parse(localStorage.getItem(KEY)||"{}")};}
+ catch(e){return emptyData();}
+}
+let data=loadData();
+
+function saveData(){
+ try{
+  localStorage.setItem(KEY,JSON.stringify(data));
+  render();
+ }catch(e){alert("Could not save data. Please export a backup and check your device storage.");}
+}
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ window.scrollTo(0,0);
+ render();
+}
+function saveCoachName(){
+ const name=$("coachNameInput").value.trim();
+ if(!name)return alert("Enter a coach name.");
+ data.coachName=name;
+ saveData();
+ alert("Coach profile updated.");
+}
+function addPlayer(){
+ const name=$("playerName").value.trim();
+ if(!name)return alert("Enter the player's name.");
+ data.players.push({
+  id:Date.now(),name,number:$("jersey").value,
+  team:$("playerTeam").value,position:$("position").value,
+  notes:$("playerNotes").value
+ });
+ ["playerName","jersey","playerNotes"].forEach(id=>$(id).value="");
+ saveData();
+}
+function removePlayer(id){
+ if(!confirm("Remove this player?"))return;
+ data.players=data.players.filter(p=>p.id!==id);
+ delete data.stats[id];
+ data.evaluations=data.evaluations.filter(e=>e.playerId!==id);
+ saveData();
+}
+function recordStat(){
+ const id=$("statPlayer").value;
+ if(!id)return alert("Register a player first.");
+ const type=$("statType").value;
+ const amount=Math.max(1,Number($("statAmount").value)||1);
+ data.stats[id]=data.stats[id]||{};
+ data.stats[id][type]=(data.stats[id][type]||0)+amount;
+ saveData();
+}
+function addEvaluation(){
+ const id=$("evaluationPlayer").value;
+ if(!id)return alert("Register a player first.");
+ data.evaluations.unshift({
+  id:Date.now(),playerId:Number(id),date:new Date().toISOString().slice(0,10),
+  technical:+$("technical").value,teamwork:+$("teamwork").value,
+  fitness:+$("fitness").value,attitude:+$("attitude").value,
+  comments:$("evaluationComments").value
+ });
+ $("evaluationComments").value="";
+ saveData();
+}
+function saveMatch(){
+ const opponent=$("opponent").value.trim();
+ if(!opponent)return alert("Enter the opponent's name.");
+ data.matches.unshift({
+  id:Date.now(),date:$("matchDate").value,opponent,
+  team:$("ourTeam").value,ours:+$("ourSets").value||0,
+  theirs:+$("theirSets").value||0,venue:$("venue").value,
+  notes:$("matchNotes").value
+ });
+ $("opponent").value="";$("matchNotes").value="";
+ saveData();
+}
+function saveTraining(){
+ const focus=$("trainingFocus").value.trim();
+ if(!focus)return alert("Enter the training focus.");
+ data.training.unshift({
+  id:Date.now(),date:$("trainingDate").value,focus,
+  duration:+$("trainingDuration").value||0,notes:$("trainingNotes").value
+ });
+ $("trainingFocus").value="";$("trainingNotes").value="";
+ saveData();
+}
+function deleteItem(group,id){
+ if(!confirm("Delete this record?"))return;
+ data[group]=data[group].filter(x=>x.id!==id);
+ saveData();
+}
+
+/* CHART HELPERS */
+function chartBar(label,value,max,extra=""){
+ const width=max>0?Math.max(0,Math.min(100,value/max*100)):0;
+ return `<div class="chart-row">
+  <div class="chart-label"><span>${safe(label)}</span><b>${value}</b></div>
+  <div class="track"><div class="bar ${extra}" style="width:${width}%"></div></div>
+ </div>`;
+}
+function totalFor(type){
+ return data.players.reduce((sum,p)=>sum+Number((data.stats[p.id]||{})[type]||0),0);
+}
+function renderAnalysis(){
+ const playerId=$("analysisPlayer").value;
+ const p=data.players.find(x=>String(x.id)===String(playerId));
+ if(!p){
+  $("individualAnalysis").innerHTML='<div class="empty">Register a player and record statistics to see an individual report.</div>';
+ }else{
+  const s=data.stats[p.id]||{};
+  const total=TYPES.reduce((sum,t)=>sum+Number(s[t]||0),0);
+  const evaluation=data.evaluations.filter(e=>e.playerId===p.id);
+  const latest=evaluation[0];
+  $("individualAnalysis").innerHTML=`
+   <h3>${safe(p.name)} <span class="badge">#${safe(p.number||"—")}</span></h3>
+   <p class="muted">${safe(p.position)} • ${safe(p.team)} team</p>
+   <div class="grid">
+    <div class="card"><div class="stat">${total}</div><div class="muted">Recorded actions</div></div>
+    <div class="card"><div class="stat">${evaluation.length}</div><div class="muted">Evaluations</div></div>
+   </div>
+   <h3>Performance breakdown</h3>
+   ${TYPES.map(t=>chartBar(t,Number(s[t]||0),Math.max(1,...TYPES.map(x=>Number(s[x]||0))))).join("")}
+   ${latest?`<h3>Latest coach evaluation</h3>
+    <p class="muted">Technical ${latest.technical}/5 • Teamwork ${latest.teamwork}/5 • Fitness ${latest.fitness}/5 • Attitude ${latest.attitude}/5</p>
+    <p class="muted">${safe(latest.date)} — ${safe(latest.comments)}</p>`:
+    '<p class="muted">No coach evaluation recorded yet.</p>'}
+  `;
+ }
+ const teamTotals=TYPES.map(t=>({type:t,value:totalFor(t)}));
+ const teamMax=Math.max(1,...teamTotals.map(x=>x.value));
+ $("teamAnalysis").innerHTML=teamTotals.map(x=>chartBar(x.type,x.value,teamMax)).join("");
+ const chosen=$("compareStat").value;
+ const values=data.players.map(p=>({name:p.name,value:Number((data.stats[p.id]||{})[chosen]||0)}));
+ const max=Math.max(1,...values.map(x=>x.value));
+ $("comparisonChart").innerHTML=values.length?
+  values.sort((a,b)=>b.value-a.value).map(x=>chartBar(x.name,x.value,max)).join(""):
+  '<div class="empty">Register players to compare performance.</div>';
+ const best=values.length?values.sort((a,b)=>b.value-a.value)[0]:null;
+ $("coachingInsight").innerHTML=best&&best.value>0?
+  `<p class="muted">Your highest recorded ${safe(chosen.toLowerCase())} total belongs to <b>${safe(best.name)}</b> (${best.value}). Review the player's performance in training and matches to understand the reasons behind the result.</p>`:
+  '<p class="muted">Record player statistics to generate coaching insights.</p>';
+}
+
+/* MAIN RENDER */
+function render(){
+ $("welcomeName").textContent="WELCOME, COACH "+(data.coachName||"SHAN").toUpperCase()+"!";
+ $("coachNameInput").value=data.coachName||"Shan";
+ $("totalPlayers").textContent=data.players.length;
+ $("totalMatches").textContent=data.matches.length;
+ $("totalTraining").textContent=data.training.length;
+ const wins=data.matches.filter(m=>m.ours>m.theirs).length;
+ const losses=data.matches.filter(m=>m.ours<m.theirs).length;
+ $("totalWins").textContent=wins;
+ $("totalLosses").textContent=losses;
+ $("winPercentage").textContent=data.matches.length?
+  Math.round(wins/data.matches.length*100)+"%":"0%";
+ $("dashboardChart").innerHTML=`
+  ${chartBar("Wins",wins,Math.max(1,wins,losses),"green")}
+  ${chartBar("Losses",losses,Math.max(1,wins,losses),"red")}
+ `;
+
+ const activities=[];
+ if(data.matches[0])activities.push("Latest match: "+data.matches[0].team+" vs "+data.matches[0].opponent);
+ if(data.training[0])activities.push("Latest training: "+data.training[0].focus);
+ if(data.players.length)activities.push(data.players.length+" registered players");
+ $("recentActivity").innerHTML=activities.length?
+  activities.map(x=>`<p>${safe(x)}</p>`).join(""):"Your recent activity will appear here.";
+
+ $("playerList").innerHTML=data.players.length?data.players.map(p=>`
+  <div class="entry">
+   <b>#${safe(p.number||"—")} ${safe(p.name)}</b>
+   <p class="muted">${safe(p.position)} • ${safe(p.team)} team</p>
+   <p class="muted">${safe(p.notes)}</p>
+   <button class="red" onclick="removePlayer(${p.id})">Remove</button>
+  </div>`).join(""):"No players yet.";
+
+ const options=data.players.map(p=>`<option value="${p.id}">${safe(p.name)}</option>`).join("");
+ ["statPlayer","evaluationPlayer","analysisPlayer"].forEach(id=>{
+  const el=$(id),old=el.value;
+  el.innerHTML=options;
+  if(data.players.some(p=>String(p.id)===old))el.value=old;
+ });
+
+ $("statisticsList").innerHTML=data.players.length?data.players.map(p=>{
+  const stats=data.stats[p.id]||{};
+  return `<div class="entry"><b>${safe(p.name)}</b><p class="muted">${
+   TYPES.map(t=>safe(t)+": "+(stats[t]||0)).join(" • ")
+  }</p></div>`;
+ }).join(""):"No players registered.";
+
+ $("evaluationList").innerHTML=data.evaluations.map(e=>{
+  const p=data.players.find(x=>x.id===e.playerId);
+  return `<div class="entry"><b>${safe(p?.name||"Player")}</b>
+   <p class="muted">${safe(e.date)} • Technical ${e.technical}/5 • Teamwork ${e.teamwork}/5 • Fitness ${e.fitness}/5 • Attitude ${e.attitude}/5</p>
+   <p>${safe(e.comments)}</p>
+   <button class="red" onclick="deleteItem('evaluations',${e.id})">Delete</button></div>`;
+ }).join("")||"No evaluations yet.";
+
+ $("matchList").innerHTML=data.matches.map(m=>`
+  <div class="entry"><b>${safe(m.team)} vs ${safe(m.opponent)}</b>
+   <p class="badge">${m.ours>m.theirs?"WIN":m.ours===m.theirs?"DRAW":"LOSS"}</p>
+   <p class="muted">${safe(m.date)} • Sets ${m.ours} - ${m.theirs} • ${safe(m.venue)}</p>
+   <p>${safe(m.notes)}</p>
+   <button class="red" onclick="deleteItem('matches',${m.id})">Delete</button></div>
+ `).join("")||"No matches recorded.";
+
+ $("trainingList").innerHTML=data.training.map(t=>`
+  <div class="entry"><b>${safe(t.focus)}</b>
+   <p class="muted">${safe(t.date)} • ${t.duration} minutes</p>
+   <p>${safe(t.notes)}</p>
+   <button class="red" onclick="deleteItem('training',${t.id})">Delete</button></div>
+ `).join("")||"No training sessions yet.";
+
+ if($("analysis").classList.contains("active"))renderAnalysis();
+}
+
+/* LIVE SCOREBOARD */
+let game={
+ home:0,away:0,homeSets:0,awaySets:0,set:1,serve:"home",
+ homeTO:0,awayTO:0,homeSubs:0,awaySubs:0,history:[],finished:false
+};
+function drawScore(){
+ $("homeScore").textContent=game.home;
+ $("awayScore").textContent=game.away;
+ $("homeTitle").textContent=$("homeName").value||"HOME";
+ $("awayTitle").textContent=$("awayName").value||"AWAY";
+ $("homeServe").textContent=game.serve==="home"?"● SERVING":"";
+ $("awayServe").textContent=game.serve==="away"?"● SERVING":"";
+ $("setNumber").textContent=game.set;
+ $("setScore").textContent=`Home ${game.homeSets} - ${game.awaySets} Away`;
+ $("homeTO").textContent=game.homeTO;
+ $("awayTO").textContent=game.awayTO;
+ $("homeSubs").textContent=game.homeSubs;
+ $("awaySubs").textContent=game.awaySubs;
+ $("setHistory").textContent=game.history.length?
+  game.history.map((s,i)=>`Set ${i+1}: ${s[0]}-${s[1]}`).join(" • "):
+  "No completed sets.";
+ $("matchStatus").textContent=game.finished?"MATCH FINISHED":"";
+}
+function score(side,n){
+ if(game.finished)return alert("This match is finished. Reset to start another.");
+ game[side]=Math.max(0,game[side]+n);
+ drawScore();
+}
+function changeServe(){
+ if(game.finished)return;
+ game.serve=game.serve==="home"?"away":"home";drawScore();
+}
+function swapSides(){
+ if(game.finished)return;
+ [game.home,game.away]=[game.away,game.home];
+ [game.homeSets,game.awaySets]=[game.awaySets,game.homeSets];
+ [game.homeTO,game.awayTO]=[game.awayTO,game.homeTO];
+ [game.homeSubs,game.awaySubs]=[game.awaySubs,game.homeSubs];
+ [$("homeName").value,$("awayName").value]=[$("awayName").value,$("homeName").value];
+ game.serve=game.serve==="home"?"away":"home";drawScore();
+}
+function timeout(side){
+ if(game.finished)return;
+ const key=side+"TO";
+ if(game[key]>=2)return alert("Two timeouts already used this set.");
+ game[key]++;drawScore();
+}
+function substitution(side){
+ if(game.finished)return;
+ const key=side+"Subs";
+ if(game[key]>=6)return alert("Substitution limit reached.");
+ game[key]++;drawScore();
+}
+function finishSet(){
+ if(game.finished)return alert("This match is already finished.");
+ const needed=Number($("matchFormat").value)===5?3:2;
+ const deciding=Math.max(game.homeSets,game.awaySets)===needed-1;
+ const target=deciding?15:25;
+ const a=game.home,b=game.away;
+ if(Math.max(a,b)<target||Math.abs(a-b)<2)
+  return alert("A set needs at least "+target+" points and a two-point lead.");
+ game.history.push([a,b]);
+ if(a>b)game.homeSets++;else game.awaySets++;
+ if(game.homeSets===needed||game.awaySets===needed){
+  game.finished=true;
+  alert((game.homeSets>game.awaySets?$("homeName").value:$("awayName").value)+" wins the match!");
+ }else{
+  game.home=0;game.away=0;game.set++;
+  game.homeTO=0;game.awayTO=0;game.homeSubs=0;game.awaySubs=0;
+ }
+ drawScore();
+}
+function resetMatch(){
+ if(!confirm("Reset the current match?"))return;
+ game={home:0,away:0,homeSets:0,awaySets:0,set:1,serve:"home",
+ homeTO:0,awayTO:0,homeSubs:0,awaySubs:0,history:[],finished:false};
+ drawScore();
+}
+
+/* BACKUP */
+function exportData(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="SHAN-VOLLEYBALL-PRO-backup.json";
+ a.click();URL.revokeObjectURL(url);
+}
+function restoreData(){
+ const file=$("backupFile").files[0];
+ if(!file)return alert("Choose a backup file.");
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const restored=JSON.parse(reader.result);
+   if(!Array.isArray(restored.players))throw Error();
+   if(!confirm("Replace your current app data with this backup?"))return;
+   data={...emptyData(),...restored};
+   saveData();alert("Backup restored successfully.");
+  }catch(e){alert("This is not a valid backup file.");}
+ };
+ reader.readAsText(file);
+}
+function clearData(){
+ if(!confirm("Permanently delete all saved app data?"))return;
+ data=emptyData();saveData();
+}
+
+/* STARTUP */
+$("matchDate").value=new Date().toISOString().slice(0,10);
+$("trainingDate").value=new Date().toISOString().slice(0,10);
+$("homeName").addEventListener("input",drawScore);
+$("awayName").addEventListener("input",drawScore);
+$("analysisPlayer").addEventListener("change",renderAnalysis);
+render();
+drawScore();
+
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js").catch(()=>{});
+ });
+}
+</script>
+</body>
+</html>
