@@ -22,7 +22,10 @@ jobs:
 
       - name: Install dependencies
         run: npm install
-
+      - name: Verify iOS workspace
+        run: |
+          ls -la ios/App
+          test -d ios/App/App.xcworkspace
       - name: Prepare app files
         run: |
           mkdir -p www
