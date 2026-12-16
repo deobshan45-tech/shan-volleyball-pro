@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "shan-volleyball-pro-v1";
+const CACHE_NAME = "shan-volleyball-pro-v2";
 
 const FILES = [
   "./",
