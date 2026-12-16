@@ -244,8 +244,9 @@ hr{border:0;border-top:1px solid var(--line);margin:13px 0}
  </div>
  <div class="card"><h3>REPORT OUTPUT</h3>
   <div id="reportOutput"><div class="empty">Generate a report to see it here.</div></div>
-  <button onclick="printReport()">🖨️ PRINT / SAVE AS PDF</button>
-  <button class="secondary" onclick="shareReport()">SHARE REPORT</button>
+<button onclick="shareReport()">📤 SHARE REPORT AS PDF</button>
+<button class="green" onclick="saveReportPDF()">📥 SAVE REPORT AS PDF</button>
+<button class="secondary" onclick="printReport()">🖨️ PRINT REPORT</button>
   <p class="muted">On iPhone, choose Print, then enlarge the print preview with two fingers. Use the Share icon to save the PDF to Files or send it.</p>
  </div>
 </section>
@@ -293,6 +294,7 @@ hr{border:0;border-top:1px solid var(--line);margin:13px 0}
 </nav>
 
 <script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 "use strict";
 const KEY="shan-volleyball-pro-data";
 const $=id=>document.getElementById(id);
