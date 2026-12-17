@@ -382,7 +382,7 @@ function emptyData(){return{
 function loadData(){
  try{
   const old=JSON.parse(localStorage.getItem(KEY)||"{}"),base=emptyData(),d={...base,...old};
-  ["players","evaluations","matches","training","events","activity","coaches"].forEach(k=>{if(!Array.isArray(d[k]))d[k]=[]});
+["players","evaluations","matches","training","events","activity","coaches","tournaments"].forEach(k=>{if(!Array.isArray(d[k]))d[k]=[]});
   d.stats=d.stats||{};d.rotation={...base.rotation,...(d.rotation||{})};d.settings={...base.settings,...(d.settings||{})};
   d.players=d.players.map(p=>({height:"",weight:"",dob:"",experience:"",strengths:"",weaknesses:"",targets:"",notes:"",photo:"",...p}));
   d.training=d.training.map(t=>({...t,attendance:Array.isArray(t.attendance)?t.attendance:[],assessments:Array.isArray(t.assessments)?t.assessments:[]}));
