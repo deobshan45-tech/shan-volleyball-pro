@@ -695,6 +695,36 @@ function renderTournaments(){
   return;
  }
 
+function createTournament(){
+ const name=$("tournamentName").value.trim();
+
+ if(!name){
+  alert("Please enter a tournament name.");
+  return;
+ }
+
+ const tournament={
+  id:uid(),
+  name:name,
+  format:$("tournamentFormat").value,
+  startDate:$("tournamentStart").value,
+  endDate:$("tournamentEnd").value,
+  venue:$("tournamentVenue").value.trim(),
+  createdAt:new Date().toISOString(),
+  status:"planned"
+ };
+
+ data.tournaments.push(tournament);
+ save();
+
+ $("tournamentName").value="";
+ $("tournamentStart").value="";
+ $("tournamentEnd").value="";
+ $("tournamentVenue").value="";
+
+ alert("Tournament saved successfully!");
+}
+
  list.innerHTML=tournaments.map(t=>`
   <div class="card">
    <h3>${esc(t.name)}</h3>
