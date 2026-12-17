@@ -370,12 +370,14 @@ const $=id=>document.getElementById(id);
 const today=()=>new Date().toISOString().slice(0,10);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
+
 function emptyData(){return{
  coachName:"Shan",players:[],stats:{},evaluations:[],matches:[],training:[],
- events:[],activity:[],coaches:[],coach:{name:"Shan"},
+ events:[],activity:[],coaches:[],tournaments:[],coach:{name:"Shan"},
  rotation:{Home:[],Away:[],formation:"5–1"},
  settings:{teamName:"SHAN TEAM",teamDescription:"",teamMotto:"",defaultCoach:"Shan",defaultFormat:"3"}
 }}
+
 
 function loadData(){
  try{
