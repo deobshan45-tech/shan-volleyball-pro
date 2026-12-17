@@ -683,6 +683,29 @@ function renderSettings(){
 }
 
 function saveSettings(){
+ 
+function renderTournaments(){
+ const list=$("tournamentList");
+ if(!list)return;
+
+ const tournaments=data.tournaments||[];
+
+ if(!tournaments.length){
+  list.innerHTML="<p>No tournaments created yet.</p>";
+  return;
+ }
+
+ list.innerHTML=tournaments.map(t=>`
+  <div class="card">
+   <h3>${esc(t.name)}</h3>
+   <p><strong>Format:</strong> ${esc(t.format)}</p>
+   <p><strong>Start:</strong> ${esc(t.startDate||"Not set")}</p>
+   <p><strong>End:</strong> ${esc(t.endDate||"Not set")}</p>
+   <p><strong>Venue:</strong> ${esc(t.venue||"Not set")}</p>
+  </div>
+ `).join("");
+}
+
  data.settings={teamName:$("teamSetting").value,teamDescription:$("teamDescription").value,teamMotto:$("teamMotto").value,defaultCoach:$("defaultCoach").value,defaultFormat:$("defaultFormat").value};
  data.coachName=data.settings.defaultCoach||data.coachName;$("matchFormat").value=data.settings.defaultFormat;logActivity("Updated app settings");save();alert("Settings saved.");
 }
