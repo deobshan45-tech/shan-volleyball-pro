@@ -411,9 +411,22 @@ function showPage(id,btn){
  renderAll();window.scrollTo(0,0);
 }
 
+
 function renderAll(){
- renderHome();renderPlayers();renderCoaches();renderSelects();renderScore();renderRotation();renderTraining();renderMatches();renderAnalysis();renderEvaluations();renderSettings();
+ renderHome();
+ renderPlayers();
+ renderCoaches();
+ renderSelects();
+ renderScore();
+ renderRotation();
+ renderTraining();
+ renderMatches();
+ renderAnalysis();
+ renderEvaluations();
+ renderSettings();
+ renderTournaments();
 }
+
 
 function renderHome(){
  $("welcome").textContent="WELCOME, COACH "+(data.coachName||"SHAN").toUpperCase()+"!";
