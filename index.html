@@ -696,26 +696,46 @@ function renderTournaments(){
   return;
  }
 
-function createTournament(){
-alert("Tournament function is working!"); 
- const name=$("tournamentName").value.trim();
-alert("Tournament name: " + name);
- 
- if(!name){
-  alert("Please enter a tournament name.");
-  return;
- }
 
- const tournament={
-  id:uid(),
-  name:name,
-  format:$("tournamentFormat").value,
-  startDate:$("tournamentStart").value,
-  endDate:$("tournamentEnd").value,
-  venue:$("tournamentVenue").value.trim(),
-  createdAt:new Date().toISOString(),
-  status:"planned"
- };
+function createTournament(){
+ try{
+  const name=$("tournamentName").value.trim();
+
+  if(!name){
+   alert("Please enter a tournament name.");
+   return;
+  }
+
+  if(!Array.isArray(data.tournaments)){
+   data.tournaments=[];
+  }
+
+  const tournament={
+   id:uid(),
+   name:name,
+   format:$("tournamentFormat").value,
+   startDate:$("tournamentStart").value,
+   endDate:$("tournamentEnd").value,
+   venue:$("tournamentVenue").value.trim(),
+   createdAt:new Date().toISOString(),
+   status:"planned"
+  };
+
+  data.tournaments.push(tournament);
+
+  localStorage.setItem(KEY,JSON.stringify(data));
+
+  $("tournamentList").innerHTML +=
+   `<div class="card"><h3>${esc(name)}</h3>
+   <p>Tournament saved successfully.</p></div>`;
+
+  alert("Tournament saved successfully!");
+
+ }catch(error){
+  alert("Tournament error: "+error.message);
+ }
+}
+
 
  data.tournaments.push(tournament);
  save();
